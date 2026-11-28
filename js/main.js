@@ -106,12 +106,19 @@
   const scoreEl = $('#score');
   const lvEl = $('#lv');
   const xpFill = $('#xp-fill');
+  const PUP_AT = 1000;
   let score = 0;
   let level = 1;
+  let pupUnlocked = false;
 
   function addScore(n) {
     score = Math.min(999999, score + n);
     if (scoreEl) scoreEl.textContent = String(score).padStart(6, '0');
+    if (!pupUnlocked && score >= PUP_AT) {
+      pupUnlocked = true;
+      // Next tick, so the toast for whatever earned the points (level up, cheat code) comes first.
+      setTimeout(unlockPup, 0);
+    }
   }
 
   function levelUp(to, msg) {
@@ -120,6 +127,15 @@
     if (lvEl) lvEl.textContent = String(level).padStart(2, '0');
     addScore(500);
     toast(msg);
+  }
+
+  // The puppy mascot stays hidden until the score reaches PUP_AT.
+  function unlockPup() {
+    window.dispatchEvent(new CustomEvent('lowxp:mascot'));
+    const pup = $('#mascot');
+    if (!pup || pup.hidden) return;
+    const above = pup.getBoundingClientRect().bottom < 0;
+    toast(above ? 'unlocked \u2014 a new friend, up top \u2191' : 'unlocked \u2014 a new friend');
   }
 
   let scrollQueued = false;

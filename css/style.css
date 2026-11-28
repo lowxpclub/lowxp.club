@@ -375,7 +375,7 @@ main,
   top: 50%;
   right: calc(var(--pad) + 56px);
   z-index: 3;
-  width: clamp(200px, 22vw, 340px);
+  width: clamp(210px, 24vw, 380px);
   aspect-ratio: 4 / 5;
   padding: 0;
   color: inherit;

@@ -64,22 +64,22 @@
 
   // ---------- colours ----------
   const C = {
-    fur: hex('#3a3646'),
+    fur: hex('#33303f'),
     white: hex('#f2ece5'),
-    tan: hex('#c98a4f'),
-    earIn: hex('#d9989b'),
-    nose: hex('#1b1820'),
+    tan: hex('#b9814f'),
+    earIn: hex('#c99a78'),
+    nose: hex('#17141b'),
     eye: hex('#0e0b12'),
-    iris: hex('#6b4431'),
+    iris: hex('#8a5634'),
+    lid: hex('#b9abc2'),
     shine: hex('#ffffff'),
-    lid: hex('#e8d4c2'),
-    blush: hex('#f2909d'),
     tongue: hex('#ee7b8c'),
     mouth: hex('#2a2430'),
-    sweater: hex('#cd4357'),
-    knit: hex('#b8394e'),
-    rib: hex('#9f3048'),
-    cream: hex('#f3e3c3'),
+    sweater: hex('#25a5bd'),
+    knit: hex('#1c8aa1'),
+    rib: hex('#15738a'),
+    bloom: hex('#f2909d'),
+    gold: hex('#f6d35a'),
     petal: hex('#f7a8c4'),
     petal2: hex('#fff2cf'),
   };
@@ -95,64 +95,10 @@
     if (x >= 0 && y >= 0 && x < t.w && y < t.h) t.d.set(c, (y * t.w + x) * 3);
   }
 
-  function fill(t, x, y, w, h, c) {
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(t, x + i, y + j, c);
-  }
-
   function stamp(t, x, y, rows, pal) {
     rows.forEach((row, j) => {
       for (let i = 0; i < row.length; i++) if (pal[row[i]]) put(t, x + i, y + j, pal[row[i]]);
     });
-  }
-
-  const EYES = {
-    open: ['.ee.', 'esee', 'eeee', 'eeie', '.ee.'],
-    shut: ['....', '....', 'l..l', '.ll.', '....'],
-    happy: ['....', '.ll.', 'l..l', '....', '....'],
-  };
-
-  const MOUTHS = {
-    calm: ['...kk...', '...kk...', 'k..kk..k', '.kk..kk.'],
-    happy: ['...kk...', '...kk...', 'k..kk..k', '.kkppkk.', '...pp...'],
-  };
-
-  // Front view of the head: black fur, white blaze, tan brows and cheeks.
-  function faceTex(eyes, blush) {
-    const t = tex(32, 26, C.fur);
-    fill(t, 14, 0, 4, 5, C.white);
-    fill(t, 15, 5, 2, 9, C.white);
-    fill(t, 14, 14, 4, 2, C.white);
-    fill(t, 13, 16, 6, 10, C.white);
-    fill(t, 9, 7, 2, 2, C.tan);
-    fill(t, 21, 7, 2, 2, C.tan);
-    const cheek = ['.ttt.', 'ttttt', 'ttttt', '.ttt.'];
-    stamp(t, 5, 15, cheek, { t: C.tan });
-    stamp(t, 22, 15, cheek, { t: C.tan });
-    const pal = { e: C.eye, s: C.shine, i: C.iris, l: C.lid };
-    stamp(t, 8, 10, EYES[eyes], pal);
-    stamp(t, 20, 10, EYES[eyes], pal);
-    if (blush) {
-      fill(t, 6, 15, 3, 1, C.blush);
-      fill(t, 23, 15, 3, 1, C.blush);
-    }
-    return t;
-  }
-
-  function muzzleTex(mouth) {
-    const t = tex(16, 10, C.white);
-    stamp(t, 4, 3, MOUTHS[mouth], { k: C.mouth, p: C.tongue });
-    return t;
-  }
-
-  function earTex() {
-    const t = tex(12, 16, C.fur);
-    for (let y = 0; y < 16; y++) {
-      for (let x = 0; x < 12; x++) {
-        const u = (x + 0.5) / 12, v = (y + 0.5) / 16;
-        if (v > 0.2 && v < 0.9 && Math.abs(u - 0.5) < (v - 0.12) * 0.43) put(t, x, y, C.earIn);
-      }
-    }
-    return t;
   }
 
   function knitInto(t) {
@@ -160,19 +106,15 @@
     return t;
   }
 
-  // Sweater body: knit, a fair-isle band, a little heart and a ribbed hem.
+  // Teal knit with a few embroidered flowers and a ribbed hem.
   function sweaterTex() {
     const t = knitInto(tex(24, 20, C.sweater));
-    fill(t, 0, 4, 24, 1, C.cream);
-    for (let x = 0; x < 24; x++) {
-      if (x % 4 === 1) {
-        put(t, x, 5, C.cream);
-        put(t, x, 7, C.cream);
-      }
-      if (x % 2 === 0) put(t, x, 6, C.cream);
-    }
-    fill(t, 0, 8, 24, 1, C.cream);
-    stamp(t, 10, 11, ['.c.c.', 'ccccc', '.ccc.', '..c..'], { c: C.cream });
+    const flower = ['.p.', 'pyp', '.p.'];
+    const pal = { p: C.bloom, y: C.gold };
+    stamp(t, 3, 8, flower, pal);
+    stamp(t, 15, 5, flower, pal);
+    stamp(t, 9, 12, flower, pal);
+    stamp(t, 19, 11, flower, pal);
     for (let y = 17; y < 20; y++) for (let x = 0; x < 24; x++) put(t, x, y, x & 1 ? C.rib : C.knit);
     return t;
   }
@@ -183,29 +125,30 @@
     return t;
   }
 
-  const FACES = { open: faceTex('open'), shut: faceTex('shut'), happy: faceTex('happy', true) };
-  const MUZZLES = { calm: muzzleTex('calm'), happy: muzzleTex('happy') };
-
-  // ---------- proportions ----------
-  const HY = 1.08; // head centre height
-  const NECK = [0, HY - 0.38, -0.02];
-  const EAR_PIVOT = [[-0.33, HY + 0.32, -0.04], [0.33, HY + 0.32, -0.04]];
-  const TAIL_PIVOT = [0, 0.2, 0.26];
-  const BUBBLE_AT = [-0.58, HY + 0.16, -0.42];
-  const SNORE_AT = [0.42, HY + 0.44, -0.2];
+  // ---------- proportions (a sitting pup, face looks down -z) ----------
+  const NECK = [0, 0.64, -0.03];
+  const EAR_PIVOT = [[-0.165, 1.02, 0.02], [0.165, 1.02, 0.02]];
+  const TAIL_PIVOT = [0.12, 0.06, 0.38];
+  const BUBBLE_AT = [-0.45, 1.05, -0.25];
+  const SNORE_AT = [0.42, 1.12, -0.1];
 
   // Materials: flat albedo (c), textured (tex + projection), or a theme ramp.
   const M = {
     fur: { c: C.fur },
     white: { c: C.white },
+    tan: { c: C.tan },
     nose: { c: C.nose },
+    eye: { c: C.eye, emit: true },
+    iris: { c: C.iris, emit: true },
+    lid: { c: C.lid, emit: true },
+    shine: { c: C.shine, emit: true },
+    mouth: { c: C.mouth, emit: true },
+    tongue: { c: C.tongue, emit: true },
+    earIn: { c: C.earIn },
     cuff: { c: C.rib },
     petal: { c: C.petal },
     petal2: { c: C.petal2 },
-    ear: { c: C.fur, tex: earTex() },
-    face: { c: C.fur, tex: FACES.open, proj: 'front', b: [-0.52, 0.52, HY - 0.4, HY + 0.4] },
-    muzzle: { c: C.white, tex: MUZZLES.calm, proj: 'front', b: [-0.22, 0.22, HY - 0.4, HY - 0.1] },
-    sweater: { c: C.sweater, tex: sweaterTex(), proj: 'box', b: [-0.31, 0.31, 0.06, 0.6, -0.23, 0.27] },
+    sweater: { c: C.sweater, tex: sweaterTex(), proj: 'box', b: [-0.32, 0.32, 0.0, 0.56, -0.32, 0.38] },
     knit: { c: C.sweater, tex: knitInto(tex(8, 8, C.sweater)), proj: 'tile', k: 5, wrap: true },
     rib: { c: C.sweater, tex: ribTex(), proj: 'tile', k: 5, wrap: true },
     grass: { ramp: 'a', k: 1 },
@@ -218,11 +161,6 @@
   function projUV(mat, A, B, Q, n) {
     const pts = [A, B, Q];
     const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
-    if (mat.proj === 'front') {
-      if (n[2] > 0.5) return null;
-      const [x0, x1, y0, y1] = mat.b;
-      return pts.flatMap((p) => [(p[0] - x0) / (x1 - x0), (y1 - p[1]) / (y1 - y0)]);
-    }
     if (mat.proj === 'box') {
       if (ay > ax && ay > az) return null;
       const [x0, x1, y0, y1, z0, z1] = mat.b;
@@ -246,7 +184,9 @@
     return P.v.length - 1;
   }
 
-  function tri(P, a, b, c, mat, ref, uv) {
+  // `mat` may be a function (centroid, normal) -> material, for per-face markings.
+  // `tag` marks expression-only triangles (eyes, mouth) that are drawn conditionally.
+  function tri(P, a, b, c, mat, ref, uv, tag) {
     const A = P.v[a], B = P.v[b], Q = P.v[c];
     let n = cross(sub(B, A), sub(Q, A));
     const len = Math.hypot(n[0], n[1], n[2]);
@@ -254,25 +194,23 @@
     n = [n[0] / len, n[1] / len, n[2] / len];
     const cen = [(A[0] + B[0] + Q[0]) / 3, (A[1] + B[1] + Q[1]) / 3, (A[2] + B[2] + Q[2]) / 3];
     if (ref && dot(n, sub(cen, ref)) < 0) n = [-n[0], -n[1], -n[2]];
-    P.t.push({ a, b, c, n, mat, cen, uv: uv || (mat.tex ? projUV(mat, A, B, Q, n) : null), r: null });
+    const m = typeof mat === 'function' ? mat(cen, n) : mat;
+    P.t.push({ a, b, c, n, mat: m, cen, tag: tag || null, uv: uv || (m.tex ? projUV(m, A, B, Q, n) : null), r: null });
   }
 
-  function quad(P, a, b, c, d, mat, ref) {
-    tri(P, a, b, c, mat, ref);
-    tri(P, a, c, d, mat, ref);
+  function quad(P, a, b, c, d, mat, ref, tag) {
+    tri(P, a, b, c, mat, ref, null, tag);
+    tri(P, a, c, d, mat, ref, null, tag);
   }
 
-  // A chamfered box (every edge bevelled) — the Toro-style building block.
-  function box(P, c, size, bev, mat, deform) {
+  // A chamfered box (every edge bevelled).
+  function box(P, c, size, bev, mat) {
     const b = Array.isArray(bev) ? bev : [bev, bev, bev];
     const hx = size[0] / 2, hy = size[1] / 2, hz = size[2] / 2;
     const ix = hx - b[0], iy = hy - b[1], iz = hz - b[2];
     const id = {};
     const S = [-1, 1];
-    const at = (k, x, y, z) => {
-      const p = deform ? deform([x, y, z], hy) : [x, y, z];
-      id[k] = vert(P, [p[0] + c[0], p[1] + c[1], p[2] + c[2]]);
-    };
+    const at = (k, x, y, z) => { id[k] = vert(P, [x + c[0], y + c[1], z + c[2]]); };
     for (const i of S) {
       for (const j of S) {
         for (const k of S) {
@@ -300,10 +238,38 @@
     for (const i of S) for (const j of S) for (const k of S) tri(P, X(i, j, k), Y(i, j, k), Z(i, j, k), mat, c);
   }
 
-  const taper = (top, bottom) => (p, hy) => {
-    const s = bottom + (top - bottom) * ((p[1] / hy + 1) / 2);
-    return [p[0] * s, p[1], p[2] * s];
-  };
+  // A faceted tube along a path of {p, ru, rv} rings (elliptical, 8 sides by default).
+  function tube(P, path, N, mat, caps) {
+    const rings = path.map((s, k) => {
+      const a = path[Math.max(0, k - 1)].p, b = path[Math.min(path.length - 1, k + 1)].p;
+      const t = norm(sub(b, a));
+      let u = cross(t, [0, 1, 0]);
+      if (Math.hypot(u[0], u[1], u[2]) < 1e-4) u = [1, 0, 0];
+      u = norm(u);
+      const v = cross(t, u);
+      const ids = [];
+      for (let i = 0; i < N; i++) {
+        const ang = ((i + 0.5) / N) * Math.PI * 2;
+        const cu = Math.cos(ang) * s.ru, cv = Math.sin(ang) * s.rv;
+        ids.push(vert(P, [s.p[0] + u[0] * cu + v[0] * cv, s.p[1] + u[1] * cu + v[1] * cv, s.p[2] + u[2] * cu + v[2] * cv]));
+      }
+      return { ids, p: s.p };
+    });
+    for (let k = 0; k < rings.length - 1; k++) {
+      const r0 = rings[k], r1 = rings[k + 1];
+      const ref = [(r0.p[0] + r1.p[0]) / 2, (r0.p[1] + r1.p[1]) / 2, (r0.p[2] + r1.p[2]) / 2];
+      for (let i = 0; i < N; i++) {
+        const j = (i + 1) % N;
+        quad(P, r0.ids[i], r0.ids[j], r1.ids[j], r1.ids[i], mat, ref);
+      }
+    }
+    const cap = (r, other) => {
+      const c = vert(P, r.p);
+      for (let i = 0; i < N; i++) tri(P, c, r.ids[i], r.ids[(i + 1) % N], mat, other.p);
+    };
+    if (caps && caps[0]) cap(rings[0], rings[1]);
+    if (caps && caps[1]) cap(rings[rings.length - 1], rings[rings.length - 2]);
+  }
 
   function ring(P, c, r, y, n, rot) {
     const out = [];
@@ -314,18 +280,6 @@
     return out;
   }
 
-  function prism(P, c, r, h, n, mat, rot) {
-    const lo = ring(P, c, r, c[1], n, rot);
-    const hi = ring(P, c, r, c[1] + h, n, rot);
-    const top = vert(P, [c[0], c[1] + h, c[2]]);
-    const ref = [c[0], c[1] + h / 2, c[2]];
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n;
-      quad(P, lo[i], lo[j], hi[j], hi[i], mat, ref);
-      tri(P, top, hi[i], hi[j], mat, ref);
-    }
-  }
-
   function cone(P, c, r, h, n, mat, rot) {
     const base = ring(P, c, r, c[1], n, rot);
     const tip = vert(P, [c[0], c[1] + h, c[2]]);
@@ -333,19 +287,98 @@
     for (let i = 0; i < n; i++) tri(P, base[i], base[(i + 1) % n], tip, mat, ref);
   }
 
-  // Big bat ears: a thin triangular prism with a pink inner face.
-  function ear(P, s) {
-    const zf = -0.1, zb = 0.03;
-    const A = [s * 0.54, HY + 0.22, zf], B = [s * 0.11, HY + 0.37, zf], Q = [s * 0.45, HY + 0.96, zf + 0.04];
-    const a = vert(P, A), b = vert(P, B), c = vert(P, Q);
-    const a2 = vert(P, [A[0], A[1], zb]), b2 = vert(P, [B[0], B[1], zb]), c2 = vert(P, [Q[0], Q[1], zb - 0.02]);
-    const ref = [s * 0.36, HY + 0.52, (zf + zb) / 2];
-    tri(P, a, b, c, M.ear, ref, s < 0 ? [0, 1, 1, 1, 0.5, 0] : [1, 1, 0, 1, 0.5, 0]);
-    tri(P, a2, c2, b2, M.fur, ref);
-    quad(P, a, c, c2, a2, M.fur, ref);
-    quad(P, b, b2, c2, c, M.fur, ref);
-    quad(P, a, a2, b2, b, M.fur, ref);
+  // Big upright ears with rounded tips, turned a little outward; tan inside.
+  // Outline in [outward, up] offsets from the ear base (EAR_PIVOT).
+  const EAR = [[-0.085, -0.03], [0.1, -0.07], [0.165, 0.11], [0.155, 0.24], [0.105, 0.31], [0.045, 0.305], [-0.045, 0.15]];
+
+  function earGeo(P, s) {
+    const pv = EAR_PIVOT[s < 0 ? 0 : 1];
+    const m = xf(pv, 0, -s * 0.35, -s * 0.2, I3, O3);
+    const place = (dx, dy, dz) => {
+      const p = [pv[0] + s * dx, pv[1] + dy, pv[2] + dz];
+      return [
+        m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3],
+        m[4] * p[0] + m[5] * p[1] + m[6] * p[2] + m[7],
+        m[8] * p[0] + m[9] * p[1] + m[10] * p[2] + m[11],
+      ];
+    };
+    const at = (dx, dy, dz) => vert(P, place(dx, dy, dz));
+    const cx = 0.04, cy = 0.12, zf = -0.018, zb = 0.018;
+    const ref = place(cx, cy, 0);
+    const front = EAR.map(([x, y]) => at(x, y, zf));
+    const back = EAR.map(([x, y]) => at(x, y, zb));
+    const inner = EAR.map(([x, y]) => at(cx + (x - cx) * 0.62, cy + (y - cy) * 0.62, zf - 0.006));
+    const mid = at(cx, cy, zf), midIn = at(cx, cy, zf - 0.006), mid2 = at(cx, cy, zb);
+    for (let i = 0; i < EAR.length; i++) {
+      const j = (i + 1) % EAR.length;
+      tri(P, mid, front[i], front[j], M.fur, ref);
+      tri(P, midIn, inner[i], inner[j], M.earIn, ref);
+      tri(P, mid2, back[i], back[j], M.fur, ref);
+      quad(P, front[i], front[j], back[j], back[i], M.fur, ref);
+    }
   }
+
+  // A loft of rings lying in constant-z planes, so a stepped profile (brow → muzzle)
+  // stays crisp instead of twisting. Ring: { z, y, ru, rv, tp: top width, fl: bottom width }.
+  // N divisible by 4 gives a flat top and flat sides.
+  function loftZ(P, rings, N, mat) {
+    const ids = rings.map((r) => {
+      const out = [];
+      for (let i = 0; i < N; i++) {
+        const a = ((i + 0.5) / N) * Math.PI * 2;
+        const sy = Math.sin(a);
+        out.push(vert(P, [Math.cos(a) * r.ru * (sy > 0 ? r.tp || 1 : r.fl || 1), r.y + sy * r.rv, r.z]));
+      }
+      return out;
+    });
+    for (let k = 0; k < rings.length - 1; k++) {
+      const A = rings[k], B = rings[k + 1];
+      const ref = [0, (A.y + B.y) / 2, (A.z + B.z) / 2];
+      for (let i = 0; i < N; i++) {
+        const j = (i + 1) % N;
+        quad(P, ids[k][i], ids[k][j], ids[k + 1][j], ids[k + 1][i], mat, ref);
+      }
+    }
+    for (const k of [0, rings.length - 1]) {
+      const r = rings[k];
+      const c = vert(P, [0, r.y, r.z]);
+      const ref = [0, r.y, r.z + (k === 0 ? -0.05 : 0.05)];
+      for (let i = 0; i < N; i++) tri(P, c, ids[k][i], ids[k][(i + 1) % N], mat, ref);
+    }
+  }
+
+  // Front-most surface point of triangles [from, to) at (x, y), seen from the camera side.
+  function rayZ(P, x, y, from, to) {
+    let best = null;
+    for (let k = from; k < to; k++) {
+      const T = P.t[k];
+      const A = P.v[T.a], B = P.v[T.b], Q = P.v[T.c];
+      const d = (B[1] - Q[1]) * (A[0] - Q[0]) + (Q[0] - B[0]) * (A[1] - Q[1]);
+      if (Math.abs(d) < 1e-12) continue;
+      const w0 = ((B[1] - Q[1]) * (x - Q[0]) + (Q[0] - B[0]) * (y - Q[1])) / d;
+      const w1 = ((Q[1] - A[1]) * (x - Q[0]) + (A[0] - Q[0]) * (y - Q[1])) / d;
+      const w2 = 1 - w0 - w1;
+      if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+      const z = w0 * A[2] + w1 * B[2] + w2 * Q[2];
+      if (!best || z < best.z) best = { z, n: T.n };
+    }
+    return best;
+  }
+
+  // A flat convex shape stuck onto a surface (eyes, brows, mouth). pts are [right, up] offsets.
+  function decal(P, c, n, pts, lift, mat, tag) {
+    const u = norm(cross(n, [0, 1, 0]));
+    const v = cross(u, n);
+    const o = [c[0] + n[0] * lift, c[1] + n[1] * lift, c[2] + n[2] * lift];
+    const ids = pts.map(([a, b]) => vert(P, [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b, o[2] + u[2] * a + v[2] * b]));
+    const ref = [c[0] - n[0], c[1] - n[1], c[2] - n[2]];
+    for (let i = 1; i < ids.length - 1; i++) tri(P, ids[0], ids[i], ids[i + 1], mat, ref, null, tag);
+  }
+
+  const circle = (r, n = 8, ox = 0, oy = 0, sx = 1, sy = 1) => Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return [ox + Math.cos(a) * r * sx, oy + Math.sin(a) * r * sy];
+  });
 
   function flower(P, x, z, mat) {
     box(P, [x, 0.03, z], [0.02, 0.08, 0.02], 0, M.tuft);
@@ -362,17 +395,18 @@
   function buildIsland(P) {
     const r = rng(11);
     const N = 9;
-    const rad = Array.from({ length: N }, () => 0.86 + r() * 0.16);
+    const S = 0.8, OZ = 0.1; // island radius and where it sits under the pup
+    const rad = Array.from({ length: N }, () => (0.86 + r() * 0.16) * S);
     const loop = (y, k, jit) => rad.map((rr, i) => {
       const a = 0.35 + (i / N) * Math.PI * 2;
-      return vert(P, [Math.cos(a) * rr * k, y + (r() - 0.5) * jit, Math.sin(a) * rr * k]);
+      return vert(P, [Math.cos(a) * rr * k, y + (r() - 0.5) * jit, Math.sin(a) * rr * k + OZ]);
     });
-    const top = vert(P, [0, 0, 0]);
+    const top = vert(P, [0, 0, OZ]);
     const r0 = loop(-0.02, 1, 0.02);
     const r1 = loop(-0.12, 1.04, 0.03);
     const r2 = loop(-0.34, 0.9, 0.06);
     const r3 = loop(-0.58, 0.58, 0.08);
-    const tip = vert(P, [0.05, -0.82, 0.04]);
+    const tip = vert(P, [0.04, -0.74, 0.04 + OZ]);
     const ref = [0, -0.3, 0];
     for (let i = 0; i < N; i++) {
       const j = (i + 1) % N;
@@ -382,50 +416,97 @@
       quad(P, r2[i], r2[j], r3[j], r3[i], M.deep, ref);
       tri(P, r3[i], r3[j], tip, M.deep, [0, -0.2, 0]);
     }
-    for (const [x, z] of [[-0.62, -0.44], [0.7, -0.3], [0.5, 0.52], [-0.52, 0.56], [-0.78, 0.08], [0.2, 0.72]]) {
-      cone(P, [x, -0.03, z], 0.06, 0.1 + r() * 0.06, 3, M.tuft, r() * 3);
-      cone(P, [x + 0.05, -0.03, z + 0.03], 0.045, 0.08 + r() * 0.05, 3, M.tuft, r() * 3);
+    for (const [x, z] of [[-0.55, -0.4], [0.62, -0.28], [0.52, 0.55], [-0.45, 0.58], [-0.66, 0.1], [0.12, 0.74]]) {
+      cone(P, [x, -0.03, z * S + OZ], 0.06, 0.1 + r() * 0.06, 3, M.tuft, r() * 3);
+      cone(P, [x + 0.05, -0.03, z * S + OZ + 0.03], 0.045, 0.08 + r() * 0.05, 3, M.tuft, r() * 3);
     }
-    flower(P, 0.64, -0.55, M.petal);
-    flower(P, -0.72, -0.2, M.petal2);
-    box(P, [0.56, 0.01, 0.26], [0.16, 0.1, 0.13], 0.035, M.rock);
+    flower(P, 0.56, -0.42 * S + OZ, M.petal);
+    flower(P, -0.6, -0.16 * S + OZ, M.petal2);
+    box(P, [0.5, 0.01, -0.1 * S + OZ], [0.15, 0.1, 0.12], 0.035, M.rock);
   }
+
+  // Black head: white blaze, muzzle and chin, small tan cheeks (picked per face).
+  const markHead = (cen, n) => {
+    const x = Math.abs(cen[0]), y = cen[1], z = cen[2];
+    if (z < -0.175) return M.white;
+    if (n[1] < -0.6) return M.white;
+    if (x < (z < -0.12 ? 0.07 : 0.045) && n[1] > -0.3 && z < 0.11) return M.white;
+    if (z < -0.04 && y < 0.8 && x > 0.12) return M.tan;
+    return M.fur;
+  };
+  const markNeck = (cen, n) => (n[2] < -0.25 ? M.white : M.fur);
+  const markTail = (cen) => (cen[1] > 0.36 ? M.white : M.fur);
 
   function build() {
     const island = Part('island'), body = Part('body'), head = Part('head');
     const earL = Part('earL'), earR = Part('earR'), tail = Part('tail');
     buildIsland(island);
 
-    box(body, [0, 0.33, 0.02], [0.62, 0.54, 0.5], [0.1, 0.09, 0.1], M.sweater, taper(0.92, 1.06));
-    prism(body, [0, 0.54, 0.02], 0.29, HY - 0.36 - 0.54, 8, M.rib, Math.PI / 8);
+    const rg = (y, z, ru, rv) => ({ p: [0, y, z], ru, rv });
+    tube(body, [rg(0.0, 0.1, 0.27, 0.28), rg(0.12, 0.09, 0.3, 0.3), rg(0.28, 0.02, 0.27, 0.26), rg(0.43, -0.04, 0.21, 0.21), rg(0.51, -0.05, 0.16, 0.17)], 8, M.sweater, [true, false]);
+    tube(body, [rg(0.49, -0.05, 0.168, 0.178), rg(0.57, -0.04, 0.15, 0.16)], 8, M.rib, null);
+    tube(body, [rg(0.55, -0.04, 0.13, 0.14), rg(0.65, -0.035, 0.125, 0.135)], 8, markNeck, null);
+
+    // Short front legs tucked into the chest: sleeve, a thin cuff, small white paws.
+    // Hind legs are small rounded haunches with white feet poking out front.
     for (const s of [-1, 1]) {
-      box(body, [s * 0.16, 0.31, -0.2], [0.17, 0.3, 0.17], 0.045, M.knit);
-      box(body, [s * 0.16, 0.165, -0.2], [0.19, 0.06, 0.19], 0.02, M.cuff);
-      box(body, [s * 0.16, 0.09, -0.21], [0.14, 0.13, 0.14], 0.035, M.white);
-      box(body, [s * 0.16, 0.035, -0.255], [0.17, 0.07, 0.2], 0.03, M.white);
-      box(body, [s * 0.275, 0.15, 0.08], [0.22, 0.28, 0.36], 0.08, M.fur);
-      box(body, [s * 0.33, 0.035, -0.12], [0.15, 0.07, 0.22], 0.03, M.white);
+      const x = s * 0.105, z = -0.17;
+      box(body, [x, 0.25, z], [0.13, 0.16, 0.13], 0.04, M.knit);
+      box(body, [x, 0.165, z], [0.14, 0.035, 0.14], 0.012, M.cuff);
+      box(body, [x, 0.08, z], [0.105, 0.13, 0.105], 0.03, M.white);
+      box(body, [x, 0.028, z - 0.04], [0.12, 0.056, 0.16], 0.022, M.white);
+      box(body, [s * 0.28, 0.13, 0.12], [0.21, 0.25, 0.36], 0.09, M.fur);
+      box(body, [s * 0.27, 0.028, -0.08], [0.12, 0.056, 0.2], 0.022, M.white);
     }
 
-    box(head, [0, HY, -0.02], [1.04, 0.8, 0.8], [0.17, 0.17, 0.17], M.face, (p, hy) => {
-      const s = 1.05 - 0.1 * ((p[1] / hy + 1) / 2);
-      return [p[0] * s, p[1], p[2]];
-    });
-    box(head, [0, HY - 0.25, -0.45], [0.44, 0.3, 0.36], 0.08, M.muzzle);
-    box(head, [0, HY - 0.145, -0.635], [0.17, 0.11, 0.09], 0.035, M.nose);
-    ear(earL, -1);
-    ear(earR, 1);
+    // A dog head: broad skull, a steep brow ("stop"), then a short blunt muzzle that
+    // flares a little at the bottom like a real dog's lips — not a pointy fox snout.
+    loftZ(head, [
+      { z: 0.17, y: 0.84, ru: 0.15, rv: 0.15 },
+      { z: 0.09, y: 0.86, ru: 0.26, rv: 0.245, tp: 0.86 },
+      { z: -0.05, y: 0.86, ru: 0.265, rv: 0.24, tp: 0.86 },
+      { z: -0.11, y: 0.83, ru: 0.225, rv: 0.2, tp: 0.84 },
+      { z: -0.17, y: 0.73, ru: 0.15, rv: 0.11, tp: 0.9, fl: 1.1 },
+      { z: -0.32, y: 0.72, ru: 0.14, rv: 0.1, tp: 0.9, fl: 1.1 },
+      { z: -0.35, y: 0.72, ru: 0.12, rv: 0.085, tp: 0.9, fl: 1.08 },
+    ], 12, markHead);
+    const skull = head.t.length;
+    const surf = (x, y) => rayZ(head, x, y, 0, skull);
 
-    box(tail, [0, 0.36, 0.27], [0.12, 0.32, 0.12], 0.035, M.fur, taper(0.6, 1));
-    box(tail, [0, 0.56, 0.27], [0.085, 0.12, 0.085], 0.03, M.white);
+    box(head, [0, 0.79, -0.36], [0.13, 0.075, 0.07], 0.026, M.nose);
+    for (const s of [-1, 1]) {
+      const ex = s * 0.115, ey = 0.905;
+      const h = surf(ex, ey);
+      const c = [ex, ey, h.z];
+      decal(head, c, h.n, circle(0.04), 0.006, M.iris, 'eyeOpen');
+      decal(head, c, h.n, circle(0.027, 8, 0, -0.004), 0.012, M.eye, 'eyeOpen');
+      decal(head, c, h.n, [[-0.025, 0.006], [-0.009, 0.006], [-0.009, 0.022], [-0.025, 0.022]], 0.018, M.shine, 'eyeOpen');
+      decal(head, c, h.n, [[-0.042, 0.008], [0, -0.006], [0, -0.018], [-0.042, -0.004]], 0.008, M.lid, 'eyeShut');
+      decal(head, c, h.n, [[0, -0.006], [0.042, 0.008], [0.042, -0.004], [0, -0.018]], 0.008, M.lid, 'eyeShut');
+      decal(head, c, h.n, [[-0.044, -0.03], [-0.044, -0.012], [0, 0.026], [0, 0.008]], 0.008, M.lid, 'eyeHappy');
+      decal(head, c, h.n, [[0, 0.008], [0, 0.026], [0.044, -0.012], [0.044, -0.03]], 0.008, M.lid, 'eyeHappy');
+      const bx = ex + s * 0.012, by = ey + 0.07, bh = surf(bx, by);
+      decal(head, [bx, by, bh.z], bh.n, circle(0.03, 6, 0, 0, 1.25, 0.6), 0.006, M.tan);
+    }
+    const mh = surf(0, 0.7);
+    const mc = [0, 0.7, mh.z];
+    decal(head, mc, mh.n, [[-0.006, 0.05], [0.006, 0.05], [0.006, 0.004], [-0.006, 0.004]], 0.006, M.mouth, 'mouthCalm');
+    decal(head, mc, mh.n, [[-0.05, 0.008], [0.05, 0.008], [0.045, -0.004], [-0.045, -0.004]], 0.006, M.mouth, 'mouthCalm');
+    decal(head, mc, mh.n, [[-0.055, 0.035], [0.055, 0.035], [0.045, -0.03], [-0.045, -0.03]], 0.006, M.mouth, 'mouthHappy');
+    decal(head, mc, mh.n, [[-0.03, -0.012], [0.03, -0.012], [0.027, -0.075], [-0.027, -0.075]], 0.012, M.tongue, 'mouthHappy');
+    earGeo(earL, -1);
+    earGeo(earR, 1);
+
+    const tp = (x, y, z, r) => ({ p: [x, y, z], ru: r, rv: r });
+    tube(tail, [tp(0.12, 0.06, 0.38, 0.06), tp(0.32, 0.09, 0.46, 0.055), tp(0.46, 0.2, 0.44, 0.05), tp(0.52, 0.34, 0.36, 0.044), tp(0.48, 0.46, 0.3, 0.03)], 6, markTail, [false, true]);
 
     // Random fly-in directions for the "assembling polygons" entrance.
     const r = rng(77);
     const parts = [island, body, head, earL, earR, tail];
     for (const P of parts) {
       for (const T of P.t) {
-        const d = norm([T.cen[0] + (r() - 0.5), T.cen[1] - 0.6 + (r() - 0.5), T.cen[2] + (r() - 0.5) - 0.4]);
-        const m = 1.2 + r() * 1.8;
+        const d = norm([T.cen[0] + (r() - 0.5), T.cen[1] - 0.45 + (r() - 0.5), T.cen[2] + (r() - 0.5) * 0.6 - 0.15]);
+        const m = 0.6 + r() * 1.0;
         T.r = [d[0] * m, d[1] * m, d[2] * m];
       }
     }
@@ -450,7 +531,8 @@
     night: { a: ['#1f2463', '#8084ff'], c: ['#0d0f28', '#3a3f8f'] },
   };
 
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v / 16 - 0.47) * 9);
+  const BAYER_IDX = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const BAYER = BAYER_IDX.map((v) => (v / 16 - 0.47) * 9);
 
   const pack = (r, g, b) => (0xff000000 | (Math.min(255, b) << 16) | (Math.min(255, g) << 8) | Math.min(255, r)) >>> 0;
 
@@ -645,7 +727,7 @@
       const e = rest ? 0 : (1 - clamp((t - st.bornAt) / 1.3, 0, 1)) ** 3;
       const bob = rest ? 0 : Math.sin(t * (asleep ? 0.8 : 1.3)) * (asleep ? 0.03 : 0.045);
       const sway = rest ? 0 : Math.sin(t * 0.37) * 0.07;
-      const root = xf(O3, 0, this.spin + sway + e * 1.6, 0, I3, [0, bob - e * 0.6, 0]);
+      const root = xf(O3, 0, this.spin + sway + e * 1.6, 0, I3, [0, bob - e * 0.3, 0]);
 
       const j = rest ? -1 : (t - st.jumpAt) / 0.55;
       let jumpY = 0, sq = 0;
@@ -659,7 +741,7 @@
       const body = mul(root, xf(O3, 0, yaw * 0.3, 0, [sxz, sy, sxz], [0, jumpY, 0]));
       const head = mul(body, xf(NECK, rest ? 0 : st.pitch, yaw * 0.7, rest ? 0 : st.roll, I3, O3));
 
-      const spread = rest ? 0.1 : asleep ? 0.38 : st.hover ? 0.02 : 0.1 + Math.sin(t * 0.9) * 0.03;
+      const spread = rest ? 0.03 : asleep ? 0.42 : st.hover ? -0.05 : 0.03 + Math.sin(t * 0.9) * 0.03;
       const flop = jumpY * 1.2 - sq * 0.8;
       const tw = rest ? 0 : pulse(t - st.twitchStart, 0.32) * 0.4;
       const twL = st.twitchSide < 0 ? tw : 0, twR = st.twitchSide > 0 ? tw : 0;
@@ -667,8 +749,8 @@
       const earR = mul(head, xf(EAR_PIVOT[1], twR * 0.6, 0, -(spread + flop + twR), I3, O3));
 
       const happy = !rest && (st.hover || t < st.wagUntil);
-      const wag = rest ? 0 : asleep ? 0.35 : Math.sin(t * (happy ? 19 : 7)) * (happy ? 0.85 : 0.3);
-      const tail = mul(body, xf(TAIL_PIVOT, asleep ? 1.25 : 0.55, 0, wag, I3, O3));
+      const wag = rest ? 0 : asleep ? 0.04 : Math.sin(t * (happy ? 19 : 7)) * (happy ? 0.55 : 0.18);
+      const tail = mul(body, xf(TAIL_PIVOT, 0, wag, wag * 0.25, I3, O3));
       return { island: root, body, head, earL, earR, tail, e };
     }
 
@@ -695,8 +777,7 @@
       R.depth.fill(Infinity);
       const P = this.pose(false);
       const [eyes, mouth] = this.expression();
-      M.face.tex = FACES[eyes];
-      M.muzzle.tex = MUZZLES[mouth];
+      const on = { eyeOpen: eyes === 'open', eyeShut: eyes === 'shut', eyeHappy: eyes === 'happy', mouthCalm: mouth === 'calm', mouthHappy: mouth === 'happy' };
       const { f, cx, cy } = this.cam;
       const lit = this.light, ramps = this.ramps, e = P.e;
 
@@ -722,6 +803,7 @@
         }
 
         for (const T of part.t) {
+          if (T.tag && !on[T.tag]) continue;
           let nx = m[0] * T.n[0] + m[1] * T.n[1] + m[2] * T.n[2];
           let ny = m[4] * T.n[0] + m[5] * T.n[1] + m[6] * T.n[2];
           let nz = m[8] * T.n[0] + m[9] * T.n[1] + m[10] * T.n[2];
@@ -746,6 +828,7 @@
             lr = lit.amb[0] * hemi + lit.key[0] * key + lit.rim[0] * rim * 0.7;
             lg = lit.amb[1] * hemi + lit.key[1] * key + lit.rim[1] * rim * 0.7;
             lb = lit.amb[2] * hemi + lit.key[2] * key + lit.rim[2] * rim * 0.7;
+            if (mat.emit) lr = lg = lb = 1;
             if (mat.tex && T.uv) tex = mat.tex;
             else solid = pack((mat.c[0] * lr) | 0, (mat.c[1] * lg) | 0, (mat.c[2] * lb) | 0);
           }
@@ -777,19 +860,31 @@
           raster(R, ax, ay, az, uv[0], uv[1], bx, by, bz, uv[2], uv[3], qx, qy, qz, uv[4], uv[5], tex, !!mat.wrap, lr, lg, lb, solid);
         }
       }
-      this.present();
+      this.present(e);
     }
 
-    // Ordered dither down to 15-bit colour, like the PS1's frame buffer.
-    present() {
+    // Ordered dither down to 15-bit colour, like the PS1's frame buffer. While assembling
+    // (e > 0) the pup also dithers in, fading toward the canvas border so pieces flying
+    // past it dissolve instead of showing a hard rectangular cut.
+    present(e = 0) {
       const src = this.buf.color, out = this.out, W = this.W, H = this.H;
+      const fading = e > 0.002;
+      const k0 = 16 * (1 - e) ** 1.5, mx = W * 0.14, my = H * 0.14;
       for (let y = 0, i = 0; y < H; y++) {
         const row = (y & 3) << 2;
+        const fy = Math.min(1, Math.min(y, H - 1 - y) / my);
         for (let x = 0; x < W; x++, i++) {
           const c = src[i];
           if (c === 0) {
             out[i] = 0;
             continue;
+          }
+          if (fading) {
+            const edge = Math.min(fy, Math.min(x, W - 1 - x) / mx, 1);
+            if (BAYER_IDX[row | (x & 3)] >= k0 * (edge + (1 - edge) * (1 - e) ** 4)) {
+              out[i] = 0;
+              continue;
+            }
           }
           const d = BAYER[row | (x & 3)];
           let r = (c & 255) + d, g = ((c >>> 8) & 255) + d, b = ((c >>> 16) & 255) + d;
@@ -822,7 +917,7 @@
     const LINES = ['wan!', 'wan wan!', '\u30ef\u30f3!', 'hi!', '\u2665', '*wag wag*', 'hello!'];
     const WAKE = ['!?', 'huh?', '\u2026wan?'];
     let rect = el.getBoundingClientRect();
-    let visible = true, raf = 0, last = 0, acc = 0, sayTimer = 0, lastLine = '', nextSnore = 0;
+    let visible = true, raf = 0, last = 0, acc = 0, sayTimer = 0, lastLine = '', nextSnore = 0, greetAt = null;
 
     const pick = (list) => {
       let s;
@@ -869,16 +964,40 @@
       raf = requestAnimationFrame(frame);
       const dt = Math.min(0.1, (now - last) / 1000 || 0);
       last = now;
+      // Pup time stands still while it's off screen (and so do the entrance and the hello).
+      if (!visible) {
+        acc = 0;
+        return;
+      }
       acc += dt;
-      if (acc < 1 / 30 || !visible) return;
+      if (acc < 1 / 30) return;
       const step = acc;
       acc = 0;
       pup.update(step);
+      if (greetAt !== null && pup.st.t >= greetAt) {
+        greetAt = null;
+        pup.st.happyUntil = pup.st.t + 1.2;
+        pup.st.wagUntil = pup.st.t + 2.4;
+        say('hi!');
+      }
       if (pup.asleep() && pup.st.t > nextSnore) {
         snore();
         nextSnore = pup.st.t + 1.7;
       }
       pup.draw();
+    }
+
+    // Hidden until main.js unlocks it. Pup time only runs while it's on screen, so the
+    // assemble-in and the hello play when the visitor actually sees it.
+    function reveal() {
+      if (!el.hidden) return;
+      el.hidden = false;
+      size();
+      if (motion.matches) return;
+      const t = pup.st.t;
+      pup.st.bornAt = t + 0.2;
+      pup.st.awakeUntil = Math.max(pup.st.awakeUntil, t + 6); // stays up to say hi, even at night
+      greetAt = t + 1.6;
     }
 
     function start() {
@@ -917,6 +1036,7 @@
       pup.setTheme(e.detail.name);
       if (motion.matches) pup.draw();
     });
+    window.addEventListener('lowxp:mascot', reveal);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(el);
     }
