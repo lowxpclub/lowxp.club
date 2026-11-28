@@ -161,22 +161,35 @@
   }
 
   // ---------- poke the scene ----------
+  function popXP(x, y, text) {
+    const pop = document.createElement('span');
+    pop.className = 'xp-pop';
+    pop.textContent = text;
+    pop.style.left = `${x}px`;
+    pop.style.top = `${y}px`;
+    pop.addEventListener('animationend', () => pop.remove());
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 1500);
+  }
+
   const hero = $('#top');
   if (hero) {
     hero.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a, button')) return;
       window.dispatchEvent(new CustomEvent('lowxp:poke', { detail: { x: e.clientX, y: e.clientY } }));
       addScore(10);
-      const pop = document.createElement('span');
-      pop.className = 'xp-pop';
-      pop.textContent = '+10 xp';
-      pop.style.left = `${e.clientX}px`;
-      pop.style.top = `${e.clientY}px`;
-      pop.addEventListener('animationend', () => pop.remove());
-      document.body.appendChild(pop);
-      setTimeout(() => pop.remove(), 1500);
+      popXP(e.clientX, e.clientY, '+10 xp');
     });
   }
+
+  // ---------- pet the puppy ----------
+  let pets = 0;
+  window.addEventListener('lowxp:pet', (e) => {
+    addScore(25);
+    popXP(e.detail.x, e.detail.y, '+25 xp');
+    pets++;
+    if (pets === 10) toast('achievement \u2014 good pup');
+  });
 
   // ---------- copy email ----------
   const copyBtn = $('#copy-email');
