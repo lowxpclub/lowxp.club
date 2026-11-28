@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dusk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>lowxp.club — indie mobile apps &amp; games</title>
+  <meta name="description" content="lowxp is a tiny indie studio making mobile apps and games with low-poly, pixel-art hearts.">
+  <meta name="theme-color" content="#17111f">
+  <link rel="canonical" href="https://lowxp.club/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lowxp.club/">
+  <meta property="og:title" content="lowxp.club — indie mobile apps &amp; games">
+  <meta property="og:description" content="Tiny worlds for the device in your pocket.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Michroma&family=Syne+Mono&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Pick the sky from the visitor's local time before first paint.
+    (function (d) {
+      var h = new Date().getHours();
+      d.dataset.theme = h >= 6 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'sunset' : h >= 19 && h < 22 ? 'dusk' : 'night';
+      d.classList.add('js');
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <a class="hud__brand" href="#top" aria-label="lowxp.club — home">lowxp<span>.club</span></a>
+    <nav class="hud__nav" aria-label="Main">
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="hud__stats" aria-hidden="true">
+      <span>lv <b id="lv">01</b></span>
+      <span class="xpbar"><i id="xp-fill"></i></span>
+      <span><span class="hud__score-label">score </span><b id="score">000000</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__inner">
+        <p class="hero__kicker">independent studio &middot; mobile apps &amp; games</p>
+        <h1 class="logo">
+          <span class="logo__word" data-text="lowxp">lowxp</span><span class="logo__tld">.club</span>
+        </h1>
+        <div class="hero__row">
+          <p class="hero__tagline">tiny worlds for the device in your pocket.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#about">about us <span aria-hidden="true">&darr;</span></a>
+            <a class="btn btn--ghost" href="#contact">say hello <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="hero__jp" lang="ja" aria-hidden="true">ロー・エックスピー</p>
+
+      <div class="hero__bar">
+        <button class="sky-btn" id="sky-btn" type="button" aria-label="Change the sky">
+          <span class="sky-btn__icon" id="sky-icon" aria-hidden="true">&#9680;</span>
+          <span id="sky-label">dusk</span>
+          <span class="sky-btn__sep" aria-hidden="true">&middot;</span>
+          <span id="clock">--:--</span>
+          <span class="sky-btn__hint">change sky</span>
+        </button>
+        <span class="hero__hint" aria-hidden="true">tap the water &middot; scroll &darr;</span>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="dither-edge" aria-hidden="true"></div>
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="sec-head__num">01</span>
+          <h2 id="about-title">about</h2>
+          <span class="sec-head__jp" lang="ja" aria-hidden="true">私たちについて</span>
+          <span class="sec-head__line" aria-hidden="true"></span>
+        </header>
+
+        <p class="statement reveal">We're a tiny indie studio making <em>mobile apps</em> &amp; <em>games</em> with low&#8209;poly hearts.</p>
+
+        <div class="about__cols">
+          <div class="about__text reveal">
+            <p>lowxp is inspired by the things we grew up with &mdash; chunky polygons, dithered skies, pixel art and the happy little glitches in between.</p>
+            <p>Every project starts at low XP. Then we grind, iterate and polish until it feels just right: small, handcrafted and a little bit dreamy.</p>
+          </div>
+
+          <ul class="makes">
+            <li class="make reveal">
+              <canvas class="make__obj" data-psx="phone" width="64" height="64" aria-hidden="true"></canvas>
+              <div>
+                <h3>mobile apps</h3>
+                <p>Small, useful and a little bit charming &mdash; the kind you keep on your home screen.</p>
+              </div>
+            </li>
+            <li class="make reveal">
+              <canvas class="make__obj" data-psx="island" width="64" height="64" aria-hidden="true"></canvas>
+              <div>
+                <h3>games</h3>
+                <p>Bite-sized worlds with retro soul, made for quick escapes and slow evenings.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact" id="contact">
+          <header class="sec-head reveal">
+            <span class="sec-head__num">02</span>
+            <h2>contact</h2>
+            <span class="sec-head__jp" lang="ja" aria-hidden="true">お問い合わせ</span>
+            <span class="sec-head__line" aria-hidden="true"></span>
+          </header>
+
+          <div class="contact__body reveal">
+            <p class="contact__title">say hello.</p>
+            <p class="contact__line">Reach out to</p>
+            <a class="contact__mail" href="mailto:hello@lowxp.club">hello@lowxp.club</a>
+            <p class="contact__line">for anything &mdash; ideas, questions, collabs, or just to say hi.</p>
+            <div class="contact__actions">
+              <a class="btn" href="mailto:hello@lowxp.club">send an email <span aria-hidden="true">&rarr;</span></a>
+              <button class="btn btn--ghost" type="button" id="copy-email" data-email="hello@lowxp.club">copy address</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; <span id="year">2026</span> lowxp.club</span>
+    <span>made with polygons &amp; pixels</span>
+    <a href="#top">back to top &uarr;</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/psx.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
