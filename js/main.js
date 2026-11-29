@@ -106,7 +106,7 @@
   const scoreEl = $('#score');
   const lvEl = $('#lv');
   const xpFill = $('#xp-fill');
-  const PUP_AT = 1000;
+  const PUP_AT = 2500;
   let score = 0;
   let level = 1;
   let pupUnlocked = false;

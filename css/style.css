@@ -179,6 +179,26 @@ main,
   transition: opacity 0.2s;
 }
 
+.hud__nav {
+  align-items: center;
+}
+
+.icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.hud__social {
+  margin-left: -8px;
+}
+
+.hud__nav .hud__social:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 .hud__nav a:hover {
   opacity: 1;
   text-decoration: underline;
@@ -698,6 +718,48 @@ main,
   margin-top: 36px;
 }
 
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin: 44px 0 0;
+  padding: 22px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.socials a {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 2px 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.socials .icon {
+  grid-row: span 2;
+  width: 26px;
+  height: 26px;
+  transition: color 0.2s, translate 0.2s;
+}
+
+.socials span {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.socials small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.socials a:hover .icon {
+  color: var(--accent);
+  translate: 0 -2px;
+}
+
 /* reveal */
 
 .js .reveal {
@@ -730,6 +792,11 @@ main,
 
 .footer a {
   text-decoration: none;
+}
+
+.footer__social {
+  display: flex;
+  gap: 16px;
 }
 
 .footer a:hover {
