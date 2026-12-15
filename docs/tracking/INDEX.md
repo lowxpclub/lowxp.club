@@ -1,0 +1,14 @@
+# Website tracker
+
+[Workflow](../WORKFLOW.md) owns the standalone conventions.
+No existing work items or legacy IDs were found. Do not invent backlog items
+from the site's code or the documentation migration.
+
+Next free IDs: WEB-FEAT-0001, WEB-BUG-0001, WEB-UX-0001, WEB-PERF-0001,
+WEB-EXP-0001, WEB-CHORE-0001, WEB-DOCS-0001, WEB-SPIKE-0001, WEB-EPIC-0001.
+One writer reserves IDs here before parallel work; never reuse allocated IDs.
+
+Put new stories in `stories/<ID>-<slug>.md`; move completed stories to `done/`
+with the same ID. Add epics/research when useful. Statuses are Proposed,
+Approved, In progress, Blocked, Done, Dropped. No story folders are needed
+until real work is recorded.
