@@ -12,7 +12,8 @@ the larger workspace; this directory is its own Git repo, not a Flutter app.
 - [docs/tracking/INDEX.md](docs/tracking/INDEX.md): `WEB-<TYPE>-<NNNN>` IDs,
   status and reservations; ideas are not approval.
 - `python3 -m http.server 8000`: optional local static preview from this repo;
-  stop it when finished. No package manifest, build step or test runner exists.
+  stop it when finished. No package manifest or build step exists.
+- `node --test tests/splash.test.cjs`: first-visit and returning splash checks.
 - `git diff --check`: whitespace review. Validate affected relative asset
   references; browser/device checks are opt-in, not proof supplied by serving.
 
@@ -20,6 +21,7 @@ the larger workspace; this directory is its own Git repo, not a Flutter app.
 
 `index.html` owns semantic content, metadata, navigation and script loading;
 `css/style.css` owns styles; `js/main.js` owns page interactions;
+`css/splash.css` and `js/splash.js` own the Pastel Chalk opening;
 `js/scene.js`, `js/psx.js`, `js/mascot.js` own visual effects and mascot behavior.
 `assets/favicon.svg` is the favicon; `CNAME` names the custom domain.
 

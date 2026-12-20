@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Michroma&family=Syne+Mono&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/splash.css">
   <script>
     // Pick the sky from the visitor's local time before first paint.
     (function (d) {
@@ -27,6 +28,62 @@
   </script>
 </head>
 <body>
+  <section class="chalk-splash" id="chalk-splash" aria-labelledby="chalk-title" hidden>
+    <div class="chalk-stage">
+      <div class="chalk-sky" aria-hidden="true">
+        <i class="chalk-art chalk-bird" style="--x:441;--y:327;--w:32;--h:18;--art:url('../assets/splash/shared/bird_0.png')"></i>
+        <i class="chalk-art chalk-bird" style="--x:594;--y:848;--w:48;--h:26;--art:url('../assets/splash/shared/bird_1.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:38;--y:75;--w:57;--h:73;--phase:-1s;--art:url('../assets/splash/shared/sparkle_00.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:528;--y:132;--w:60;--h:69;--phase:-2s;--art:url('../assets/splash/shared/sparkle_01.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:218;--y:166;--w:78;--h:103;--phase:-0.5s;--art:url('../assets/splash/shared/sparkle_02.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:635;--y:314;--w:60;--h:74;--phase:-1.6s;--art:url('../assets/splash/shared/sparkle_03.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:636;--y:518;--w:52;--h:80;--phase:-2.3s;--art:url('../assets/splash/shared/sparkle_04.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:577;--y:789;--w:45;--h:55;--phase:-0.7s;--art:url('../assets/splash/shared/sparkle_05.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:538;--y:869;--w:36;--h:44;--phase:-1.1s;--art:url('../assets/splash/shared/sparkle_06.png')"></i>
+        <i class="chalk-art chalk-star" style="--x:701;--y:915;--w:28;--h:32;--phase:-2.7s;--art:url('../assets/splash/shared/sparkle_07.png')"></i>
+        <div class="chalk-bank chalk-bank--mid">
+          <i class="chalk-art chalk-mid" style="--x:-40;--y:172;--w:836;--h:1064"></i>
+          <i class="chalk-art chalk-cloud" style="--x:389.7;--y:922.1;--w:420.5;--h:167.9"></i>
+          <i class="chalk-art chalk-star" style="--x:58;--y:995;--w:69;--h:78;--phase:-1.8s;--art:url('../assets/splash/shared/sparkle_08.png')"></i>
+          <i class="chalk-art chalk-star" style="--x:139;--y:1024;--w:38;--h:48;--phase:-0.3s;--art:url('../assets/splash/shared/sparkle_09.png')"></i>
+          <i class="chalk-art chalk-mark" style="--x:494;--y:876;--w:185;--h:48;--delay:500ms;--art:url('../assets/splash/shared/chalk_arc.png')"></i>
+        </div>
+        <div class="chalk-bank chalk-bank--bottom">
+          <i class="chalk-art chalk-bottom" style="--x:-29;--y:1082.9;--w:814.2;--h:289.6"></i>
+          <i class="chalk-art chalk-mark" style="--x:52;--y:1086;--w:150;--h:60;--delay:1000ms;--art:url('../assets/splash/shared/chalk_swoosh.png')"></i>
+        </div>
+      </div>
+      <div class="chalk-lockup">
+        <h1 class="sr-only" id="chalk-title">Pastel Chalk</h1>
+        <svg class="chalk-wordmark" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="chalk-tint" x="0%" y="0%" width="100%" height="100%">
+              <feFlood flood-color="#f8fafc"/>
+              <feComposite in2="SourceAlpha" operator="in"/>
+            </filter>
+            <mask id="chalk-writing" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300">
+              <g fill="none" stroke="white" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" style="--start:0ms;--duration:92ms" d="M73.2,101.4 71.6,111 68,124.5 64.8,138 60.8,154.5 57.2,168.6 54.4,179.4"/>
+                <path pathLength="1" style="--start:132ms;--duration:95ms" d="M72.8,108 80,105.9 88,102 94,101.4 98,105 100,114 100,123 98,130.5 92,135.6 84,139.8 76,140.4 68.8,138.6"/>
+                <path pathLength="1" style="--start:267ms;--duration:361ms" d="M98,133.5 104.8,132.9 112.8,131.1 120,128.4 124.4,115.2 130.4,106.2 140.8,100.8 151.2,103.5 151.2,117.3 148,128.1 150.4,137.1 156.8,138.9 166,132.9 174.8,121.5 182.4,109.5 188.4,99.6 188,105 193.2,114.6 196.4,126.6 196,136.5 188,142.2 180,139.8 180,135.9 187.2,130.8 198,126 208,120 217.6,115.5 224.8,105.9 228.4,91.8 233.2,81 228.4,92.1 224.8,106.8 221.6,121.5 222.4,133.8 227.6,139.8 238,137.1 245.2,132.6 252.8,129.6 255.6,120.6 257.2,110.4 263.2,102.6 271.2,98.4 278,102 277.2,109.8 272.4,115.2 264.4,119.7 256,120.9 252.4,129.3 255.2,135.3 262,139.5 272,139.2 280.4,135.6 288.8,131.1 298.4,128.4 300.8,117.6 306.4,108.6 314,103.8 320.8,94.2 326.4,83.4 330.4,72.3 330,64.2 323.6,59.7 317.2,64.2 310.8,75.3 305.2,89.1 301.6,105 299.2,120 300.8,131.4 304,138.3 312.8,140.7 320.8,138.6 328,133.8 334.8,127.2 336.8,123.6"/>
+                <path pathLength="1" style="--start:688ms;--duration:78ms" d="M209.2,87.3 220,86.1 236,84.9 254.4,84.3"/>
+                <path pathLength="1" style="--start:866ms;--duration:395ms" d="M113.6,207 114,200.4 109.6,196.5 102,197.1 94.8,201.6 89.6,210 87.2,221.1 88.4,231.9 93.6,239.4 103.2,241.5 112,239.7 120,235.5 127.2,231 133.2,227.1 138.8,225 141.6,213 144,201 152,196.5 159.2,190.5 164,180 165.2,169.5 162,164.4 156.8,164.4 152,171 148,183 144,198 140.8,213 138.4,226.5 136.8,239.1 140,225 148,220.5 155.2,216 160,210 164,206.4 168,207 170,213 169.2,223.5 168.4,234 172,240 180,240 187.2,237.6 192.8,234 194.4,223.5 196.4,213 200.8,207 206.8,203.1 212.8,203.7 215.6,207.6 214.8,217.5 214,228.9 216,237 222,240 228.8,238.5 235.2,234.6 240.4,231 242.8,220.5 245.2,211.5 251.2,207.6 257.2,201 262,190.5 265.6,180 267.2,171 264.8,165 260,165.6 256,171 251.2,183 246.8,196.5 243.2,210 241.2,222 241.2,232.5 244,238.5 250,240 258,238.5 264.8,235.2 272,232.5 278.4,230.4 282,220.5 287.2,211.5 292,205.5 296.8,198 300.8,187.5 304,177 304.8,168.6 301.6,164.1 296.8,165 292.8,171.6 289.6,183 286.8,198 284.8,213 282,225 280.4,238.5"/>
+                <path pathLength="1" style="--start:1311ms;--duration:111ms" d="M284.8,220.5 290,213 296.8,205.5 304,201 311.2,198.6 316,200.4 316.8,207 312,212.4 304,216 296.8,219 296.8,226.5 300.8,233.4 308,238.5 316,240 324,238.5 330.4,233.4 334,226.5"/>
+              </g>
+              <circle cx="347.2" cy="237.6" r="13" fill="white"/>
+              <rect class="chalk-ink-finish" width="400" height="300" fill="white"/>
+            </mask>
+          </defs>
+          <image href="assets/splash/wordmark.webp" width="400" height="300" filter="url(#chalk-tint)"/>
+        </svg>
+        <p class="chalk-credit">by lowxp.club</p>
+        <button class="chalk-enter" type="button" hidden>Let&rsquo;s get chalking <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </section>
+  <script src="js/splash.js"></script>
+
+  <div id="site-content">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.25" y="1.25" width="13.5" height="13.5" rx="4"/><circle cx="8" cy="8" r="3.1"/></g><circle cx="12.1" cy="3.9" r="0.95" fill="currentColor"/></symbol>
@@ -57,7 +114,7 @@
           <span class="mascot__bubble" aria-hidden="true"></span>
         </button>
         <p class="hero__kicker">independent studio &middot; mobile apps &amp; games</p>
-        <h1 class="logo">
+        <h1 class="logo" id="site-title" tabindex="-1">
           <span class="logo__word" data-text="lowxp">lowxp</span><span class="logo__tld">.club</span>
         </h1>
         <div class="hero__row">
@@ -156,6 +213,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script src="js/psx.js" defer></script>
   <script src="js/scene.js" defer></script>

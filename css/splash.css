@@ -1,0 +1,209 @@
+/* The approved 756 × 1344 Pastel Chalk painting, composited as independent banks. */
+.chalk-splash {
+  --sky: url('../assets/splash/light/sky.webp');
+  --mid: url('../assets/splash/light/mid_fill.webp');
+  --bottom: url('../assets/splash/light/bottom_fill.webp');
+  --cover: #547ab4;
+  --chalk-ink: #f8fafc;
+  --chalk-shade: #1a4273;
+  --pill-fill: #fdeed7;
+  --pill-ink: #24252a;
+  --pill-line: #2b2a27;
+  --splash-height: 100vh;
+  --splash-height: 100dvh;
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--cover);
+  color: var(--chalk-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .chalk-splash {
+    --sky: url('../assets/splash/dark/sky.webp');
+    --mid: url('../assets/splash/dark/mid_fill.webp');
+    --bottom: url('../assets/splash/dark/bottom_fill.webp');
+    --cover: #0c1932;
+    --chalk-ink: #f6f2ea;
+    --chalk-shade: #070d1a;
+    --pill-fill: #181e2c;
+    --pill-ink: #f4eee6;
+    --pill-line: #dcc0ae;
+  }
+}
+
+[data-splash] {
+  overflow: hidden;
+}
+
+[data-splash="first"] #site-content,
+[data-splash="returning"] #site-content {
+  visibility: hidden;
+}
+
+[data-splash="leaving"] .chalk-splash {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.chalk-stage {
+  --stage-width: max(100vw, var(--splash-height) * 0.5625);
+  position: absolute;
+  left: 50%;
+  bottom: calc((var(--splash-height) - var(--stage-width) / 0.5625) * 0.3);
+  width: var(--stage-width);
+  aspect-ratio: 9 / 16;
+  transform: translateX(-50%);
+}
+
+@media (min-aspect-ratio: 59/100) {
+  .chalk-splash::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background: linear-gradient(#0003, #0003), var(--sky) center 55% / cover;
+    filter: blur(24px);
+  }
+
+  .chalk-stage {
+    --stage-width: calc(var(--splash-height) * 0.5625);
+    overflow: hidden;
+  }
+}
+
+.chalk-sky,
+.chalk-bank {
+  position: absolute;
+  inset: 0;
+}
+
+.chalk-sky {
+  background: var(--sky) center / 100% 100% no-repeat;
+}
+
+.chalk-art {
+  position: absolute;
+  left: calc(var(--x) * 100% / 756);
+  top: calc(var(--y) * 100% / 1344);
+  width: calc(var(--w) * 100% / 756);
+  height: calc(var(--h) * 100% / 1344);
+  background-image: var(--art, none);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.chalk-mid,
+.chalk-bottom,
+.chalk-cloud {
+  background-image: var(--lines), var(--fill);
+}
+
+.chalk-mid {
+  --fill: var(--mid);
+  --lines: url('../assets/splash/shared/mid_lines.webp');
+}
+
+.chalk-bottom {
+  --fill: var(--bottom);
+  --lines: url('../assets/splash/shared/bottom_lines.webp');
+}
+
+.chalk-cloud {
+  --fill: url('../assets/splash/shared/cloud_fill.webp');
+  --lines: url('../assets/splash/shared/cloud_lines.webp');
+}
+
+.chalk-bank--mid { --rise: 2%; --drift: 1.4%; --period: 13s; }
+.chalk-bank--bottom { --rise: 2.5%; --drift: -1%; --period: 17s; }
+
+.chalk-star {
+  left: clamp(
+    calc((100% - 100vw) / 2 + 4px),
+    calc(var(--x) * 100% / 756),
+    calc((100% + 100vw) / 2 - var(--w) * 100% / 756 - 4px)
+  );
+}
+
+.chalk-lockup {
+  --mark-width: min(clamp(240px, var(--stage-width) * 0.72, 310px), 88vw, var(--splash-height) * 0.75);
+  position: absolute;
+  inset: 50% 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: clamp(8px, calc(var(--splash-height) * 0.02), 18px);
+  font: 400 clamp(14px, calc(var(--stage-width) * 0.0397), 20px)/1.3 var(--mono);
+}
+
+.chalk-wordmark {
+  position: absolute;
+  bottom: calc(100% + clamp(10px, calc(var(--splash-height) * 0.028), 22px) - var(--mark-width) * 0.133);
+  left: 50%;
+  width: var(--mark-width);
+  transform: translateX(-50.4%);
+  filter: drop-shadow(0 2px 6px var(--chalk-shade));
+}
+
+.chalk-credit {
+  white-space: nowrap;
+  text-shadow: 0 1px 5px var(--chalk-shade), 0 1px 2px var(--chalk-shade);
+}
+
+.chalk-enter {
+  min-width: min(240px, calc(100vw - 32px));
+  min-height: 52px;
+  padding: 8px 20px;
+  border: 2px solid var(--pill-line);
+  border-radius: 999px;
+  background: var(--pill-fill);
+  color: var(--pill-ink);
+  box-shadow: 0 3px 0 var(--pill-line), 0 6px 12px #070d1a38;
+  font: inherit;
+  font-size: min(1em, 19px);
+  cursor: pointer;
+}
+
+.chalk-enter span { margin-inline-start: 0.4em; }
+.chalk-enter:active { transform: translateY(2px); }
+.chalk-enter:focus-visible { outline: 2px solid var(--chalk-ink); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chalk-bank {
+    animation: chalk-settle 1300ms var(--settle) both, chalk-drift var(--period) 1300ms ease-in-out infinite alternate;
+  }
+
+  .chalk-star { animation: chalk-twinkle 3.4s var(--phase) ease-in-out infinite; }
+  .chalk-mark { animation: chalk-sweep 450ms var(--delay) ease-in-out both; }
+  .chalk-credit { animation: chalk-rise 400ms 1150ms var(--settle) both; }
+  .chalk-enter { animation: chalk-rise 450ms 1000ms var(--settle) both; }
+  .chalk-enter:focus-visible { animation: none; }
+  .chalk-wordmark image { mask: url('#chalk-writing'); }
+
+  #chalk-writing path {
+    stroke-dasharray: 1;
+    animation: chalk-write var(--duration) var(--start) ease-in-out both;
+  }
+
+  #chalk-writing circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chalk-dot 158ms 1492ms var(--settle) both;
+  }
+
+  .chalk-ink-finish { animation: chalk-finish 1ms 1650ms steps(1, end) both; }
+}
+
+@keyframes chalk-settle { from { translate: 0 var(--rise); } to { translate: 0 0; } }
+@keyframes chalk-drift { from { transform: translate(0); } to { transform: translate(var(--drift), -0.5%); } }
+@keyframes chalk-twinkle { 50% { opacity: 0.62; transform: scale(0.94); } }
+@keyframes chalk-sweep { from { clip-path: inset(0 100% 0 0); } }
+@keyframes chalk-rise { from { opacity: 0; translate: 0 6px; } }
+@keyframes chalk-write {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  1% { opacity: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes chalk-dot { from { opacity: 0; transform: scale(0); } }
+@keyframes chalk-finish { from { opacity: 0; } }

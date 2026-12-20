@@ -110,11 +110,6 @@ a {
   height: 100%;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  animation: boot 1.8s ease-out both;
-}
-
-@keyframes boot {
-  from { opacity: 0; }
 }
 
 main,
