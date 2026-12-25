@@ -65,6 +65,8 @@ entries means no extra edits. Notes alone never authorize implementation or
 priority/approval changes.
 Use one writer per shared file and tracker allocator; re-read before changes.
 Commit/push/PR only when explicitly asked, and run Git inside this repo.
+Keep personal usernames, employer or client names and home-directory paths
+out of files; use roles and repo-relative paths or placeholders.
 
 Do not create persistent `handoff.md` files; they duplicate state and go stale.
 Before switching agents/sessions, update the owning ticket's status, outcomes,

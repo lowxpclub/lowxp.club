@@ -20,9 +20,9 @@ This is the self-contained project summary of the workspace conventions.
   section and verify source links and values in the same change. Routine
   single-screen layout, copy and content changes need no update. Separate
   implemented facts from ideas; project design docs remain authoritative.
-  The reference is an optional overview, not a component library, and is
-  local-only, not version-controlled. If unavailable, record the needed update
-  in the owning work item or completion report for later.
+  The reference is tracked in the private workspace repository, not bundled
+  with this project, and optional in standalone checkouts. If unavailable,
+  record the needed update in the owning work item or completion report.
 - At the start of each substantive work session, read only the matching
   workspace inbox `../notes/inbox/web/` and its receipts if present, even
   when starting in this repo. Without the workspace, check local ignored
@@ -54,6 +54,9 @@ This is the self-contained project summary of the workspace conventions.
 - One writer owns shared files and ID allocation. Reserve IDs in the tracker
   before parallel work; re-read before edits and preserve others' changes.
   Keep cross-project statuses only in their owning repo and use qualified IDs.
+- Keep personal usernames, employer or client names and home-directory or
+  worktree paths out of files; use roles and repo-relative paths or
+  placeholders such as `<workspace>/<project>`.
 - Git commands run inside this repo. Commit/push/PR only when explicitly asked.
   Root notes are local-only, not backed up by this repo.
 
