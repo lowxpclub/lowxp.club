@@ -48,13 +48,13 @@ record the needed update in the owning work item or completion report for later.
 
 When present, `../AGENTS.md` provides cross-project coordination; this guide
 and `docs/WORKFLOW.md` work independently. Raw notes and archives are in the
-separate private companion checkout at `notes/`. For standalone sessions or a
-new device, follow the [private notes setup](README.md#private-notes).
-At the start of each substantive work session, check `notes/inbox/` and,
-until the legacy copy is retired, the website's `notes/inbox/web/` in the
-private workspace when available. Use the workspace notes index to locate
-the legacy copy; report any inbox that was not checked. Add new notes only
-to the companion. Recursively discover all `**/*.md` files in each inbox,
+separate private companion checkout at `docs/notes/private/`. For standalone
+sessions or a new device, follow the [private notes setup](README.md#private-notes).
+At the start of each substantive work session, check `docs/notes/private/inbox/`
+and, until the legacy copy is retired, the website inbox in the private
+workspace when available. Use the workspace index to locate the legacy copy;
+report any inbox that was not checked. Add new notes only to the companion.
+Recursively discover all `**/*.md` files in each inbox,
 not just THOUGHTS.md; do not follow links/symlinks outside either inbox.
 Keep private material out of this public repo. Organize unreceipted entries
 into existing records or new Proposed tickets only when a non-sensitive

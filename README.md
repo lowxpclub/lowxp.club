@@ -27,17 +27,21 @@ standalone sessions or a new device, authenticate to GitHub with an account
 that has access, then clone the companion from the website repository root:
 
 ```sh
-git clone https://github.com/lowxpclub/lowxp.club-notes.git notes
+git clone https://github.com/lowxpclub/lowxp.club-notes.git docs/notes/private
 ```
 
-Use `notes/inbox/` for new raw input and `notes/archive/` for historical
-originals. Until the legacy workspace copy is retired, check both inboxes
-and deduplicate entries and receipts as described in the
-[notes workflow](docs/WORKFLOW.md).
-The website ignores `notes/`; Git operations for private notes belong in the
-companion checkout. Never force-add that directory or include it in a preview
-or deployment. The website works without the companion; report any inbox that
-was not checked.
+If you already cloned the companion at the website's old top-level `notes/`
+path, move that checkout to `docs/notes/private/` instead of cloning again.
+Verify that `notes/` is the companion and that the destination does not exist
+before moving it. This preserves local notes and Git history.
+
+Use `docs/notes/private/inbox/` for new raw input and
+`docs/notes/private/archive/` for historical originals. Until the legacy
+workspace copy is retired, check both inboxes and deduplicate entries and
+receipts as described in the [notes workflow](docs/WORKFLOW.md).
+The website ignores `docs/notes/private/`; run notes Git commands in that
+checkout. Never force-add it or include it in a preview or deployment.
+The website works without the companion; report any inbox that was not checked.
 
 ## Layout and docs
 

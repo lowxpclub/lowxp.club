@@ -12,9 +12,9 @@ This is the self-contained project summary of the workspace conventions.
 - Statuses: Proposed, Approved, In progress, Blocked (reason), Done, Dropped.
   Keep source, decisions (who decided), known criteria, questions, remaining
   work, outcomes and verification as useful. Ideas are never approval.
-- `decisions/README.md` links the owning decision records; `docs/notes/`
-  holds public-safe, cleaned context and provenance, never session logs or a
-  second backlog.
+- `decisions/README.md` links the owning decision records; tracked files in
+  `docs/notes/` hold public-safe, cleaned context and provenance, never
+  session logs or a second backlog.
 - For changes to visual language, foundational theme tokens, palette or font
   roles, reusable components, or recurring interaction/motion patterns in
   `../docs/DESIGN-REFERENCE.md` relative to the repo root, update its affected
@@ -25,10 +25,11 @@ This is the self-contained project summary of the workspace conventions.
   with this project, and optional in standalone checkouts. If unavailable,
   record the needed update in the owning work item or completion report.
 - At the start of each substantive work session, check the private companion
-  `notes/inbox/` and, until retired, the private workspace's legacy
-  `notes/inbox/web/` when available. Use the workspace notes index to locate
-  the legacy copy and the [standalone clone instructions](../README.md#private-notes)
-  to set up the companion. Report any inbox that was not checked. Add new
+  inbox at `docs/notes/private/inbox/` and, until retired, the private
+  workspace's legacy website inbox when available. Use the workspace notes
+  index to locate the legacy copy and the
+  [standalone clone instructions](../README.md#private-notes) to set up the
+  companion. Report any inbox that was not checked. Add new
   notes only to the companion. Recursively discover all `**/*.md` files in
   each inbox, not just THOUGHTS.md. Do not follow links/symlinks out.
 - Triage unreceipted entries into existing records or new Proposed tickets
@@ -44,7 +45,7 @@ This is the self-contained project summary of the workspace conventions.
   receipt in either inbox counts for the same entry in both copies. Process
   each distinct entry once without discarding new text on a processed entry.
   No unprocessed entries means no extra files or edits.
-- Archive handoff originals at `notes/archive/` in the private companion before
+- Archive handoff originals at `docs/notes/private/archive/` before
   removing them; record original paths and extraction destinations. Historical
   test, deployment and Git claims are not current evidence.
 - Do not create persistent `handoff.md` files: they duplicate state and go

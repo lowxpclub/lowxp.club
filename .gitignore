@@ -1,4 +1,7 @@
 # Private companion checkout; never stage it in this public repository
+/docs/notes/private/
+
+# Keep old companion checkouts ignored until moved
 /notes/
 
 # Standalone raw notes; not backed up or part of processed documentation
