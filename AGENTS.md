@@ -11,8 +11,8 @@ the larger workspace; this directory is its own Git repo, not a Flutter app.
 - [docs/WORKFLOW.md](docs/WORKFLOW.md): self-contained notes/tracking rules.
 - [docs/tracking/INDEX.md](docs/tracking/INDEX.md): `WEB-<TYPE>-<NNNN>` IDs,
   status and reservations; ideas are not approval.
-- `python3 -m http.server 8000`: optional local static preview from this repo;
-  stop it when finished. No package manifest, build step or test runner exists.
+- [Local preview](README.md#local-preview): serve only public site files.
+  No package manifest, build step or test runner exists.
 - `git diff --check`: whitespace review. Validate affected relative asset
   references; browser/device checks are opt-in, not proof supplied by serving.
 
@@ -47,21 +47,27 @@ local-only, not version-controlled. If unavailable in a standalone checkout,
 record the needed update in the owning work item or completion report for later.
 
 When present, `../AGENTS.md` provides cross-project coordination; this guide
-and `docs/WORKFLOW.md` work independently. At the start of each substantive
-work session, read only workspace `../notes/inbox/web/` and its receipts if
-present, even from this repo. Without the workspace, check local ignored
-`tmp/notes-inbox/` if present and disclose that it is not backed up.
-Recursively discover all `**/*.md` files within that inbox, not just
-THOUGHTS.md; do not follow links/symlinks outside it.
-Automatically organize unreceipted entries into existing records or new
-Proposed tickets; additions to existing tickets remain proposed without
-changing their status, priority or approval. Route durable goals/context to
-existing intent or processed notes. Preserve uncertainty; ask only when project
-or meaning cannot be classified safely. Never rewrite or delete raw notes:
+and `docs/WORKFLOW.md` work independently. Raw notes and archives are in the
+separate private companion checkout at `notes/`. For standalone sessions or a
+new device, follow the [private notes setup](README.md#private-notes).
+At the start of each substantive work session, check `notes/inbox/` and,
+until the legacy copy is retired, the website's `notes/inbox/web/` in the
+private workspace when available. Use the workspace notes index to locate
+the legacy copy; report any inbox that was not checked. Add new notes only
+to the companion. Recursively discover all `**/*.md` files in each inbox,
+not just THOUGHTS.md; do not follow links/symlinks outside either inbox.
+Keep private material out of this public repo. Organize unreceipted entries
+into existing records or new Proposed tickets only when a non-sensitive
+summary is appropriate for publication; additions remain proposed without
+changing status, priority or approval. Keep other material private. Preserve
+uncertainty; ask only when project or meaning cannot be classified safely.
+Never rewrite or delete raw notes:
 after saving the destination, append a source-specific link receipt in the
 same raw file. Honor existing cross-file THOUGHTS receipts.
-Check receipts and existing records to avoid duplicates; no unprocessed
-entries means no extra edits. Notes alone never authorize implementation or
+Check receipts across both copies and existing records before processing:
+a receipt for the same entry in either inbox counts. Process each distinct
+entry only once without discarding later additions. No unprocessed entries
+means no extra edits. Notes alone never authorize implementation or
 priority/approval changes.
 Use one writer per shared file and tracker allocator; re-read before changes.
 Commit/push/PR only when explicitly asked, and run Git inside this repo.

@@ -1,7 +1,6 @@
 # Processed notes
 
-No existing handoff or raw notes were found. Add only cleaned, durable context
-with source/provenance; work status belongs in the [tracker](../tracking/INDEX.md)
+Add only public-safe, durable context here. Keep private provenance with the
+raw input; work status belongs in the [tracker](../tracking/INDEX.md)
 and settled choices in their [decision records](../decisions/README.md).
-Raw input belongs in workspace `../notes/inbox/web/` relative to this repo,
-when available; see [WORKFLOW](../WORKFLOW.md) for standalone fallback.
+Raw input and archives belong in the separate [private notes checkout](../../README.md#private-notes).

@@ -12,8 +12,9 @@ This is the self-contained project summary of the workspace conventions.
 - Statuses: Proposed, Approved, In progress, Blocked (reason), Done, Dropped.
   Keep source, decisions (who decided), known criteria, questions, remaining
   work, outcomes and verification as useful. Ideas are never approval.
-- `decisions/README.md` links the owning decision records; `notes/` holds
-  cleaned context and provenance, never session logs or a second backlog.
+- `decisions/README.md` links the owning decision records; `docs/notes/`
+  holds public-safe, cleaned context and provenance, never session logs or a
+  second backlog.
 - For changes to visual language, foundational theme tokens, palette or font
   roles, reusable components, or recurring interaction/motion patterns in
   `../docs/DESIGN-REFERENCE.md` relative to the repo root, update its affected
@@ -23,25 +24,27 @@ This is the self-contained project summary of the workspace conventions.
   The reference is tracked in the private workspace repository, not bundled
   with this project, and optional in standalone checkouts. If unavailable,
   record the needed update in the owning work item or completion report.
-- At the start of each substantive work session, read only the matching
-  workspace inbox `../notes/inbox/web/` and its receipts if present, even
-  when starting in this repo. Without the workspace, check local ignored
-  `tmp/notes-inbox/` if present and disclose its lack of backup.
-  Recursively discover all `**/*.md` files within the matching inbox, including
-  separate/nested notes, not just THOUGHTS.md. Do not follow links/symlinks out.
-- Automatically triage unreceipted entries into existing records or new
-  Proposed tickets; additions to existing tickets remain proposed, preserving
-  their status, priority and approval. Route durable goals/context to existing
-  intent or processed notes. Keep uncertainty; ask only when project or meaning
-  cannot be classified safely. Notes alone never authorize implementation or
-  priority/approval changes.
+- At the start of each substantive work session, check the private companion
+  `notes/inbox/` and, until retired, the private workspace's legacy
+  `notes/inbox/web/` when available. Use the workspace notes index to locate
+  the legacy copy and the [standalone clone instructions](../README.md#private-notes)
+  to set up the companion. Report any inbox that was not checked. Add new
+  notes only to the companion. Recursively discover all `**/*.md` files in
+  each inbox, not just THOUGHTS.md. Do not follow links/symlinks out.
+- Triage unreceipted entries into existing records or new Proposed tickets
+  only when a non-sensitive summary is appropriate for publication; additions
+  to existing tickets remain proposed, preserving status, priority and
+  approval. Keep private material in the companion. Preserve uncertainty; ask
+  only when project or meaning cannot be classified safely. Notes alone never
+  authorize implementation or priority/approval changes.
 - Never rewrite or delete raw input. After saving the destination, append a
   link receipt in the same raw file identifying the entry (heading or short
   quote). Honor existing THOUGHTS receipts covering other inbox files.
-  Re-read receipts and existing
-  records to avoid duplicates, including new text on a processed entry.
+  Re-read receipts in both inboxes and existing records before triage. A
+  receipt in either inbox counts for the same entry in both copies. Process
+  each distinct entry once without discarding new text on a processed entry.
   No unprocessed entries means no extra files or edits.
-- Archive handoff originals at workspace `../notes/archive/web/` before
+- Archive handoff originals at `notes/archive/` in the private companion before
   removing them; record original paths and extraction destinations. Historical
   test, deployment and Git claims are not current evidence.
 - Do not create persistent `handoff.md` files: they duplicate state and go
@@ -57,8 +60,9 @@ This is the self-contained project summary of the workspace conventions.
 - Keep personal usernames, employer or client names and home-directory or
   worktree paths out of files; use roles and repo-relative paths or
   placeholders such as `<workspace>/<project>`.
-- Git commands run inside this repo. Commit/push/PR only when explicitly asked.
-  Root notes are local-only, not backed up by this repo.
+- Use the website repo for public Git operations and the private companion for
+  notes Git operations. Commit/push/PR only when explicitly asked. The public
+  repo does not back up private notes; never force-add, serve, or deploy them.
 
 When present, `../AGENTS.md` and `../docs/CONVENTIONS.md` provide cross-project
 context, not a requirement for standalone use. Shared policy edits must update

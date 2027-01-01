@@ -6,9 +6,38 @@ scene and mascot, and HUD score/XP elements.
 
 ## Local preview
 
-From this repo, run `python3 -m http.server 8000` and open
-`http://localhost:8000`. There is no package manager, build step or automated
-test suite. Preview only when needed; stop the server afterward.
+From this repo, copy only the public site files to a temporary directory and
+serve that directory. `.gitignore` does not hide private notes from a web
+server.
+
+```sh
+preview_dir=$(mktemp -d) &&
+  cp -R index.html css js assets "$preview_dir/" &&
+  python3 -m http.server --bind 127.0.0.1 --directory "$preview_dir" 8000
+```
+
+Open `http://127.0.0.1:8000`. Stop the server and remove the temporary copy when
+finished. There is no package manager, build step or automated test suite.
+
+## Private notes
+
+Raw notes and historical originals are stored in a separate private repository.
+Use the workspace notes index when working in the larger workspace. For
+standalone sessions or a new device, authenticate to GitHub with an account
+that has access, then clone the companion from the website repository root:
+
+```sh
+git clone https://github.com/lowxpclub/lowxp.club-notes.git notes
+```
+
+Use `notes/inbox/` for new raw input and `notes/archive/` for historical
+originals. Until the legacy workspace copy is retired, check both inboxes
+and deduplicate entries and receipts as described in the
+[notes workflow](docs/WORKFLOW.md).
+The website ignores `notes/`; Git operations for private notes belong in the
+companion checkout. Never force-add that directory or include it in a preview
+or deployment. The website works without the companion; report any inbox that
+was not checked.
 
 ## Layout and docs
 
