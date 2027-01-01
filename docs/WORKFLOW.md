@@ -32,6 +32,9 @@ This is the self-contained project summary of the workspace conventions.
   companion. Report any inbox that was not checked. Add new
   notes only to the companion. Recursively discover all `**/*.md` files in
   each inbox, not just THOUGHTS.md. Do not follow links/symlinks out.
+- When working from the workspace root, also inspect the lowxp section of
+  workspace-root `docs/notes/THOUGHTS.md`; it supplements, but does not replace,
+  this repo's inbox. Standalone checkouts do not need that workspace file.
 - Triage unreceipted entries into existing records or new Proposed tickets
   only when a non-sensitive summary is appropriate for publication; additions
   to existing tickets remain proposed, preserving status, priority and

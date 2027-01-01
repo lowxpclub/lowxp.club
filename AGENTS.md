@@ -54,6 +54,9 @@ At the start of each substantive work session, check `docs/notes/private/inbox/`
 and, until the legacy copy is retired, the website inbox in the private
 workspace when available. Use the workspace index to locate the legacy copy;
 report any inbox that was not checked. Add new notes only to the companion.
+When working from the workspace root, also inspect the lowxp section of
+workspace-root `docs/notes/THOUGHTS.md`; it supplements, but does not replace,
+this repo's inbox. Standalone checkouts do not need that workspace file.
 Recursively discover all `**/*.md` files in each inbox,
 not just THOUGHTS.md; do not follow links/symlinks outside either inbox.
 Keep private material out of this public repo. Organize unreceipted entries

@@ -51,4 +51,4 @@ externally. `CNAME` names `lowxp.club`; this is not verification of deployment.
 
 [AGENTS.md](AGENTS.md) is the project guide; [docs](docs/README.md) index the
 workflow, processed notes, decisions and `WEB` work tracker. This repo is
-independent of its parent workspace and the three Flutter app repos.
+independent of its parent workspace and the four Flutter app repos.
